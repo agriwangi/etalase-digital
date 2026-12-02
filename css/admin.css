@@ -1,4 +1,4 @@
-/* Etalase Digital — Gaya Dashboard Admin & Superadmin v1.3 (MANDIRI) */
+/* Etalase Digital — Gaya Dashboard Admin & Superadmin v1.3.1 (MANDIRI) */
 body.adm { background: var(--putih); }
 .studio { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--cta); }
 
@@ -80,6 +80,7 @@ body.adm { background: var(--putih); }
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--garis); background: var(--putih); border-radius: 99px; padding: 7px 14px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
 .chip b { background: var(--krem); border-radius: 99px; padding: 0 7px; font-size: 12px; }
+a.chip { text-decoration: none; color: var(--teks); }
 .chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--teks); color: var(--mustard); border-color: var(--teks); }
 .chip[aria-pressed="true"] b, .chip[aria-selected="true"] b { background: var(--mustard); color: var(--teks); }
 .filter-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }

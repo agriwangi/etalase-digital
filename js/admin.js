@@ -1,4 +1,4 @@
-/* Etalase Digital — Logika Dashboard Admin & Superadmin v1.3 (v1.1: model Gemini terbaru; v1.2: Bantu Tulis AI; v1.3: Portofolio aplikasi + gambar utuh) (MANDIRI / Cloudflare Pages)
+/* Etalase Digital — Logika Dashboard Admin & Superadmin v1.3.1 (v1.1: model Gemini terbaru; v1.2: Bantu Tulis AI; v1.3: Portofolio aplikasi + gambar utuh; v1.3.1: label tab aktif terbaca) (MANDIRI / Cloudflare Pages)
    Keamanan sebenarnya ada di server (4 lapis). Menu yang disembunyikan di sini hanya kenyamanan tampilan. */
 (function () {
   'use strict';
@@ -412,7 +412,7 @@
   RUTE.konten = function (sub) {
     K.sheet = TAB_KONTEN.indexOf(sub) >= 0 ? sub : 'hero';
     VIEW().innerHTML = kepala('Utama › Konten', 'Kelola Konten', 'Semua perubahan langsung tampil di landing page (cache otomatis dibersihkan).', '<a class="btn btn-krem btn-kecil" href="/" target="_blank" rel="noopener"><span class="ms">open_in_new</span> Lihat Etalase</a>') +
-      '<div class="chips" role="tablist">' + TAB_KONTEN.map(function (s) { return '<a class="chip" role="tab" href="#konten/' + s + '" aria-selected="' + (s === K.sheet) + '" style="text-decoration:none;color:inherit"><span class="ms">' + DEF[s].ikon + '</span>' + DEF[s].label + '</a>'; }).join('') + '</div>' +
+      '<div class="chips" role="tablist">' + TAB_KONTEN.map(function (s) { return '<a class="chip" role="tab" href="#konten/' + s + '" aria-selected="' + (s === K.sheet) + '"><span class="ms">' + DEF[s].ikon + '</span>' + DEF[s].label + '</a>'; }).join('') + '</div>' +
       '<div id="konten-isi">' + skeleton(5) + '</div>';
     muatKonten();
   };
@@ -583,7 +583,7 @@
     KP.tab = sub === 'mitra' ? 'mitra' : 'kupon';
     VIEW().innerHTML = kepala('Utama › Promosi', 'Kupon & Afiliasi', 'Kode diskon untuk checkout dan mitra yang membagikan tautan <code>?ref=KODE</code> (tersimpan 30 hari di browser pengunjung).',
       '<button type="button" class="btn btn-utama btn-kecil" data-aksi="' + (KP.tab === 'kupon' ? 'tambah-kupon' : 'tambah-mitra') + '"><span class="ms">add</span> ' + (KP.tab === 'kupon' ? 'Tambah Kupon' : 'Tambah Mitra') + '</button>') +
-      '<div class="chips" role="tablist"><a class="chip" role="tab" href="#kupon" style="text-decoration:none;color:inherit" aria-selected="' + (KP.tab === 'kupon') + '"><span class="ms">confirmation_number</span>Kupon Diskon</a><a class="chip" role="tab" href="#kupon/mitra" style="text-decoration:none;color:inherit" aria-selected="' + (KP.tab === 'mitra') + '"><span class="ms">handshake</span>Mitra Afiliasi</a></div>' +
+      '<div class="chips" role="tablist"><a class="chip" role="tab" href="#kupon" aria-selected="' + (KP.tab === 'kupon') + '"><span class="ms">confirmation_number</span>Kupon Diskon</a><a class="chip" role="tab" href="#kupon/mitra" aria-selected="' + (KP.tab === 'mitra') + '"><span class="ms">handshake</span>Mitra Afiliasi</a></div>' +
       '<div id="kp-isi">' + skeleton(4) + '</div>';
     if (KP.tab === 'kupon') muat('kupon', 'listKupon', {}, function (d) { KP.kupon = d.items; renderKupon(); });
     else muat('mitra', 'listMitra', {}, function (d) { KP.mitra = d.items; renderMitra(); });
@@ -837,7 +837,7 @@
     PG.tab = sub === 'log' ? 'log' : 'pengguna';
     VIEW().innerHTML = kepala('Superadmin › Pengguna & Log', 'Manajemen Pengguna & Log Aktivitas', 'Tambah/nonaktifkan akun Admin. Setiap aksi tulis, login, dan penolakan akses tercatat otomatis.',
       PG.tab === 'pengguna' ? '<button type="button" class="btn btn-utama btn-kecil" data-aksi="tambah-pengguna"><span class="ms">person_add</span> Tambah Pengguna</button>' : '') +
-      '<div class="chips" role="tablist"><a class="chip" role="tab" href="#pengguna" style="text-decoration:none;color:inherit" aria-selected="' + (PG.tab === 'pengguna') + '"><span class="ms">group</span>Pengguna</a><a class="chip" role="tab" href="#pengguna/log" style="text-decoration:none;color:inherit" aria-selected="' + (PG.tab === 'log') + '"><span class="ms">history</span>Log Aktivitas</a></div><div id="pg-isi">' + skeleton(5) + '</div>';
+      '<div class="chips" role="tablist"><a class="chip" role="tab" href="#pengguna" aria-selected="' + (PG.tab === 'pengguna') + '"><span class="ms">group</span>Pengguna</a><a class="chip" role="tab" href="#pengguna/log" aria-selected="' + (PG.tab === 'log') + '"><span class="ms">history</span>Log Aktivitas</a></div><div id="pg-isi">' + skeleton(5) + '</div>';
     if (PG.tab === 'pengguna') muat('pengguna', 'listPengguna', {}, function (d) { PG.items = d.items; renderPengguna(); });
     else renderLogKerangka();
   };
