@@ -1,4 +1,4 @@
-/* Etalase Digital — Logika Landing Page v1.0 (MANDIRI / Cloudflare Pages) */
+/* Etalase Digital — Logika Landing Page v1.3 (MANDIRI / Cloudflare Pages) — v1.3: gambar utuh + portofolio aplikasi */
 (function () {
   'use strict';
   var esc = U.esc, rp = U.rp, toast = U.toast;
@@ -64,7 +64,7 @@
   function render(d) {
     var pertama = !S.k;
     S.k = d;
-    renderBrand(); renderHero(pertama); renderLeadMagnet(); renderKategori(); renderProduk(); renderKelas(); renderHasil(); renderArtikel(); renderFaq();
+    renderBrand(); renderHero(pertama); renderLeadMagnet(); renderKategori(); renderProduk(); renderKelas(); renderHasil(); renderPortofolio(); renderArtikel(); renderFaq();
     renderJsonLd(); muatPixel(); renderMengambang(); cekPesananTertunda(); amatiFade();
     if (pertama) bukaDariHash();
   }
@@ -93,9 +93,14 @@
   }
 
   // ================= Hero slideshow =================
+  // Gambar selalu tampil UTUH (tidak terpotong): gambar utama "contain" + latar buram dari gambar yang sama
+  function imgUtuh(url, alt, segera) {
+    var a = segera ? 'fetchpriority="high"' : 'loading="lazy"';
+    return '<div class="img-utuh"><img class="latar" src="' + esc(url) + '" alt="" aria-hidden="true" ' + a + ' decoding="async"><img class="utama" src="' + esc(url) + '" alt="' + esc(alt) + '" ' + a + ' decoding="async"></div>';
+  }
   function heroVisual(h, i) {
     var g = U.safeUrl(h.gambar_url);
-    if (g) return '<img src="' + esc(g) + '" alt="' + esc(h.judul) + '" width="640" height="480" ' + (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">';
+    if (g) return '<div class="hero-bingkai">' + imgUtuh(g, h.judul, i === 0) + '</div>';
     var ik = ['auto_stories', 'dashboard_customize', 'task_alt', 'school'][i % 4];
     return '<div class="hero-ilus" role="img" aria-label="Ilustrasi"><span class="ms">' + ik + '</span></div>';
   }
@@ -147,7 +152,7 @@
   // ================= Produk =================
   function media(p, ikonDef) {
     var g = U.safeUrl(p.gambar_url);
-    if (g) return '<img src="' + esc(g) + '" alt="' + esc(p.nama || p.judul || '') + '" loading="lazy" decoding="async" width="400" height="300">';
+    if (g) return imgUtuh(g, p.nama || p.judul || '', false);
     return '<div class="ph" aria-hidden="true"><span class="ms">' + (ikonDef || 'image') + '</span></div>';
   }
   function produkById(id) { return (S.k && S.k.produk || []).filter(function (p) { return String(p.id) === String(id); })[0]; }
@@ -265,6 +270,27 @@
     }).join('');
     document.querySelector('#hasil .sub-judul').hidden = !t.length;
   }
+  // ================= Portofolio aplikasi (v1.3) =================
+  var STATUS_PORTO = { 'Live': 'badge-hijau', 'Demo': 'badge-biru', 'Dalam Pengembangan': 'badge-kuning' };
+  function renderPortofolio() {
+    var all = S.k.portofolio || [], tampil = on('fitur_portofolio', true) && all.length > 0;
+    $('portofolio').hidden = !tampil; $('nav-porto').hidden = !tampil; $('foot-porto').hidden = !tampil;
+    if (!tampil) return;
+    $('porto-judul').textContent = set('porto_judul', 'Aplikasi & Landing Page yang Sudah Kami Bangun');
+    $('porto-sub').textContent = set('porto_sub', ''); $('porto-sub').hidden = !set('porto_sub');
+    var BATAS = 6, list = S.portoSemua ? all : all.slice(0, BATAS);
+    $('grid-porto').innerHTML = list.map(function (p) {
+      var link = U.safeUrl(p.link_url), wa = waLink('Halo admin, saya tertarik dengan aplikasi ' + p.nama + '. Boleh minta info/demo?');
+      var tombol = link ? '<a class="btn btn-utama btn-kecil" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(p.tombol_teks || 'Kunjungi') + ' <span class="ms">open_in_new</span></a>'
+        : (wa ? '<a class="btn btn-krem btn-kecil" href="' + esc(wa) + '" target="_blank" rel="noopener"><span class="ms">chat</span> ' + esc(p.tombol_teks || 'Tanya / Minta Demo') + '</a>' : '');
+      return '<article class="kartu-porto fade-up"><div class="kp-media">' + media(p, 'apps') + '<div class="kp-badge">' + (p.status_proyek ? '<span class="badge ' + (STATUS_PORTO[p.status_proyek] || 'badge-krem') + '">' + esc(p.status_proyek) + '</span>' : '') + '</div></div>' +
+        '<div class="isi"><span class="kp-kat">' + esc(p.kategori || '') + '</span><h3>' + esc(p.nama) + '</h3><p>' + esc(p.deskripsi || '') + '</p>' + (tombol ? '<div class="aksi">' + tombol + '</div>' : '') + '</div></article>';
+    }).join('');
+    var lebih = all.length > BATAS;
+    $('porto-lainnya').hidden = !lebih;
+    if (lebih) document.querySelector('[data-aksi="porto-semua"]').textContent = S.portoSemua ? 'Tampilkan lebih sedikit' : 'Lihat semua (' + all.length + ' aplikasi)';
+    amatiFade();
+  }
   function renderArtikel() {
     var a = S.k.artikel || [];
     $('artikel').hidden = !a.length;
@@ -298,7 +324,7 @@
       if (!metaAsli) metaAsli = { t: document.title, d: document.querySelector('meta[name=description]').content };
       document.title = a.judul + ' — ' + set('brand_nama', 'Etalase Digital');
       document.querySelector('meta[name=description]').content = a.meta_desc || a.ringkasan || '';
-      $('modal-isi').innerHTML = '<article>' + (U.safeUrl(a.gambar_url) ? '<img src="' + esc(U.safeUrl(a.gambar_url)) + '" alt="' + esc(a.judul) + '" style="border-radius:16px;margin-bottom:16px;width:100%;aspect-ratio:16/9;object-fit:cover">' : '') +
+      $('modal-isi').innerHTML = '<article>' + (U.safeUrl(a.gambar_url) ? '<div class="kp-media" style="border-radius:16px;margin-bottom:16px;border:1.5px solid var(--garis)">' + imgUtuh(U.safeUrl(a.gambar_url), a.judul, true) + '</div>' : '') +
         '<h2 id="modal-judul">' + esc(a.judul) + '</h2><div class="artikel-meta"><span class="badge badge-krem">' + esc(a.kategori || 'Artikel') + '</span><span>' + U.tglIndo(a.tgl_terbit) + '</span></div>' +
         '<div class="artikel-isi">' + U.teksKeHtml(a.isi_konten) + '</div>' +
         '<div class="kotak-info hijau" style="margin-top:18px"><span class="ms">lightbulb</span><span>Ingin praktik lebih cepat? Lihat produk & kelas yang relevan.</span></div>' +
@@ -661,6 +687,7 @@
     switch (a) {
       case 'tutup-modal': tutupModal(); break;
       case 'muat-ulang': $('galat-muat').hidden = true; muat(true); break;
+      case 'porto-semua': var kembali = S.portoSemua; S.portoSemua = !S.portoSemua; renderPortofolio(); if (kembali) $('portofolio').scrollIntoView({ behavior: 'smooth' }); break;
       case 'hero-prev': geserHero(-1); break;
       case 'hero-next': geserHero(1); break;
       case 'cari': tutupMenu(); document.getElementById('produk').scrollIntoView({ behavior: 'smooth' }); setTimeout(function () { $('cari-produk').focus({ preventScroll: true }); }, 450); break;

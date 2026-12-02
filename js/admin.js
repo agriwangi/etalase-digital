@@ -1,4 +1,4 @@
-/* Etalase Digital — Logika Dashboard Admin & Superadmin v1.1 (v1.1: pilihan model Gemini terbaru) (MANDIRI / Cloudflare Pages)
+/* Etalase Digital — Logika Dashboard Admin & Superadmin v1.3 (v1.1: model Gemini terbaru; v1.2: Bantu Tulis AI; v1.3: Portofolio aplikasi + gambar utuh) (MANDIRI / Cloudflare Pages)
    Keamanan sebenarnya ada di server (4 lapis). Menu yang disembunyikan di sini hanya kenyamanan tampilan. */
 (function () {
   'use strict';
@@ -393,13 +393,20 @@
       { k: 'topik', l: 'Topik / isi singkat', t: 'textarea', ai: 'topik_modul' }, { k: 'urutan', l: 'Urutan', t: 'number' }] },
     faq: { label: 'FAQ', ikon: 'quiz', judul: 'pertanyaan', sub: 'jawaban', gambar: '-', fields: [
       { k: 'pertanyaan', l: 'Pertanyaan', t: 'text', w: 1, ai: 'faq_tanya', aiLabel: 'Usulkan Pertanyaan dengan AI' }, { k: 'jawaban', l: 'Jawaban', t: 'textarea', w: 1, ai: 'faq_jawab', b: 'Jawaban disusun dari data produk, kelas & cara bayar Anda. Periksa kembali sebelum menyimpan.' }, { k: 'urutan', l: 'Urutan', t: 'number' }, { k: 'status', l: 'Status', t: 'select', o: STATUS_OPT }] },
+    portofolio: { label: 'Portofolio', ikon: 'apps', folder: 'portofolio', judul: 'nama', sub: 'deskripsi', fields: [
+      { k: 'nama', l: 'Nama aplikasi / landing page', t: 'text', w: 1 }, { k: 'kategori', l: 'Kategori', t: 'text', ph: 'Website Perusahaan / Laporan / HRD …' },
+      { k: 'status_proyek', l: 'Status proyek', t: 'select', o: [['Live', 'Live (sudah dipakai)'], ['Demo', 'Demo'], ['Dalam Pengembangan', 'Dalam Pengembangan']] },
+      { k: 'deskripsi', l: 'Deskripsi singkat', t: 'textarea', ai: 'porto_desk' }, { k: 'gambar_url', l: 'Gambar / tangkapan layar', t: 'image' },
+      { k: 'link_url', l: 'Tautan landing page (https://…)', t: 'url', ph: 'https://…', b: 'Kosongkan bila belum ada — tombol otomatis menjadi "Tanya / Minta Demo" via WhatsApp.' },
+      { k: 'tombol_teks', l: 'Teks tombol (opsional)', t: 'text', ph: 'Kunjungi' },
+      { k: 'urutan', l: 'Urutan', t: 'number' }, { k: 'status', l: 'Status', t: 'select', o: STATUS_OPT }] },
     artikel: { label: 'Artikel', ikon: 'article', folder: 'artikel', judul: 'judul', sub: 'ringkasan', fields: [
       { k: 'judul', l: 'Judul artikel', t: 'text', w: 1 }, { k: 'slug', l: 'Slug URL', t: 'text', b: 'Kosongkan agar dibuat otomatis dari judul.' }, { k: 'kategori', l: 'Kategori', t: 'text', ph: 'Panduan / Tips' },
       { k: 'ringkasan', l: 'Ringkasan', t: 'textarea', ai: 'ringkasan' }, { k: 'meta_desc', l: 'Meta description (SEO, ideal 120–160 karakter)', t: 'textarea', hitung: 160 },
       { k: 'isi_konten', l: 'Isi artikel', t: 'textarea', ai: 'artikel', besar: 1, b: '"## " = subjudul, "• " = poin.' }, { k: 'gambar_url', l: 'Gambar sampul', t: 'image' },
       { k: 'tgl_terbit', l: 'Tanggal terbit', t: 'date' }, { k: 'status', l: 'Status', t: 'select', o: STATUS_OPT }] }
   };
-  var TAB_KONTEN = ['hero', 'produk', 'hasilkelas', 'testimoni', 'kelas', 'kurikulum', 'faq'];
+  var TAB_KONTEN = ['hero', 'produk', 'hasilkelas', 'testimoni', 'kelas', 'kurikulum', 'faq', 'portofolio'];
   var K = { sheet: 'hero', items: [], q: '' };
 
   RUTE.konten = function (sub) {
@@ -430,7 +437,7 @@
         var g = gk !== '-' ? U.safeUrl(r[gk]) : '';
         var st = r.status !== undefined ? '<span class="st ' + (r.status === 'aktif' ? 'st-hijau' : 'st-abu') + '">' + esc(r.status || '—') + '</span>' : (K.sheet === 'kurikulum' ? '<span class="st st-abu">Modul ' + esc(r.modul_ke) + '</span>' : (U.ytId(r.video_youtube_url) ? '<span class="st st-biru">Video ✓</span>' : '<span class="st st-abu">Tanpa video</span>'));
         return '<tr><td data-label=""><div class="sel-gambar">' + (gk !== '-' ? '<span class="thumb">' + (g ? '<img src="' + esc(g) + '" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">' : '<span class="ms">' + def.ikon + '</span>') + '</span>' : '') +
-          '<div style="min-width:0"><b>' + esc(r[def.judul]) + '</b><span class="kecil">' + esc(String(r[def.sub] || '').slice(0, 90)) + '</span>' + (r.is_lead_magnet === true ? '<span class="st st-hijau">LEAD MAGNET</span>' : '') + (K.sheet === 'produk' && !r.link_akses_produk ? ' <span class="st st-merah">Link akses kosong</span>' : '') + '</div></div></td>' +
+          '<div style="min-width:0"><b>' + esc(r[def.judul]) + '</b><span class="kecil">' + esc(String(r[def.sub] || '').slice(0, 90)) + '</span>' + (r.is_lead_magnet === true ? '<span class="st st-hijau">LEAD MAGNET</span>' : '') + (K.sheet === 'produk' && !r.link_akses_produk ? ' <span class="st st-merah">Link akses kosong</span>' : '') + (K.sheet === 'portofolio' ? ' <span class="st st-abu">' + esc(r.status_proyek || '-') + '</span>' + (r.link_url ? ' <span class="st st-hijau">Ada link</span>' : ' <span class="st st-kuning">Belum ada link</span>') : '') + '</div></div></td>' +
           (K.sheet === 'produk' ? '<td data-label="Harga">' + (r.is_lead_magnet === true || !Number(r.harga) ? 'Gratis' : rp(r.harga)) + (Number(r.harga_coret) > Number(r.harga) ? '<span class="kecil"><s>' + rp(r.harga_coret) + '</s></span>' : '') + '</td>' : '') +
           (K.sheet === 'artikel' ? '<td data-label="Terbit">' + U.tglIndo(r.tgl_terbit) + '<span class="kecil">/' + esc(r.slug) + '</span></td>' : '') +
           '<td data-label="Status">' + st + '</td><td data-label="Aksi"><div class="aksi-sel"><button type="button" class="btn-ik" data-aksi="edit-konten" data-id="' + esc(r.id) + '"><span class="ms">edit</span> Edit</button>' +
@@ -447,7 +454,7 @@
     produk: ['nama', 'Isi Nama produk dulu agar AI punya bahan.'], artikel: ['judul', 'Isi Judul artikel dulu.'], ringkasan: ['judul', 'Isi Judul artikel dulu.'],
     hero_sub: ['judul', 'Isi Judul besar dulu agar AI punya bahan.'], hasil_ringkasan: ['judul', 'Isi Judul karya dulu.'],
     testimoni: ['isi', 'Tempel dulu kata-kata asli pelanggan di kolom Isi testimoni — AI hanya merapikan bahasanya.'],
-    kelas_desk: ['nama', 'Isi Nama kelas dulu.'], topik_modul: ['judul', 'Isi Judul modul dulu.'], faq_tanya: [], faq_jawab: ['pertanyaan', 'Isi Pertanyaan dulu (atau klik "Usulkan Pertanyaan dengan AI").']
+    kelas_desk: ['nama', 'Isi Nama kelas dulu.'], porto_desk: ['nama', 'Isi Nama aplikasi dulu.'], topik_modul: ['judul', 'Isi Judul modul dulu.'], faq_tanya: [], faq_jawab: ['pertanyaan', 'Isi Pertanyaan dulu (atau klik "Usulkan Pertanyaan dengan AI").']
   };
   var kelasCache = null;
   async function formKonten(id) {
@@ -722,14 +729,15 @@
   };
   var SETF = {
     brand: [['brand_nama', 'Nama brand', 'text'], ['brand_tagline', 'Tagline (tampil di hero)', 'text'], ['brand_deskripsi', 'Deskripsi singkat (footer & SEO)', 'textarea'], ['logo_url', 'Logo (persegi, latar transparan disarankan)', 'image'],
-      ['site_url', 'Domain situs (untuk tautan afiliasi)', 'url', 'https://etalase-anda.pages.dev'], ['teks_pengantar', 'Judul bagian pengantar', 'textarea'], ['teks_cta_akhir', 'Teks banner CTA akhir', 'textarea'], ['hero_interval_detik', 'Jeda slide hero (detik)', 'number']],
+      ['site_url', 'Domain situs (untuk tautan afiliasi)', 'url', 'https://etalase-anda.pages.dev'], ['teks_pengantar', 'Judul bagian pengantar', 'textarea'], ['teks_cta_akhir', 'Teks banner CTA akhir', 'textarea'], ['hero_interval_detik', 'Jeda slide hero (detik)', 'number'],
+      ['porto_judul', 'Judul bagian Portofolio', 'text'], ['porto_sub', 'Keterangan bagian Portofolio', 'textarea']],
     kontak: [['wa_admin', 'No. WhatsApp admin (tombol WA & notifikasi admin)', 'tel', '08xxxxxxxxxx'], ['email_admin', 'Email admin (notifikasi)', 'email'], ['bank_nama', 'Nama bank', 'text', 'BCA'], ['bank_norek', 'Nomor rekening', 'text'], ['bank_atas_nama', 'Atas nama', 'text'],
       ['qris_url', 'Gambar QRIS', 'image'], ['sosmed_instagram', 'Instagram (URL)', 'url'], ['sosmed_tiktok', 'TikTok (URL)', 'url'], ['sosmed_youtube', 'YouTube (URL)', 'url'], ['sosmed_facebook', 'Facebook (URL)', 'url']],
     legal: [['legal_privasi', 'Kebijakan Privasi', 'textarea-besar'], ['legal_syarat', 'Syarat & Ketentuan', 'textarea-besar'], ['legal_garansi', 'Kebijakan Garansi', 'textarea-besar']],
     pixel: [['meta_pixel_id', 'Meta (Facebook) Pixel ID', 'text', '123456789012345'], ['tiktok_pixel_id', 'TikTok Pixel ID', 'text', 'C1ABCDEF…'], ['ga4_id', 'Google Analytics 4 (Measurement ID)', 'text', 'G-XXXXXXX'],
       ['google_client_id', 'Google OAuth Client ID (opsional, untuk tombol "Masuk dengan Google")', 'text', 'xxxx.apps.googleusercontent.com']],
     fitur: [['fitur_chat_ai', 'Asisten AI 24 jam', 'saklar', 'Widget chat di landing page'], ['fitur_social_proof', 'Pop-up social proof', 'saklar', 'Nama pembeli disamarkan otomatis'], ['fitur_kode_unik', 'Kode unik 3 digit', 'saklar', 'Memudahkan pencocokan transfer'],
-      ['fitur_upload_bukti', 'Unggah bukti transfer', 'saklar', 'Pembeli unggah bukti di checkout'], ['fitur_bukti_ai', 'Verifikasi bukti dengan AI', 'saklar', 'Rekomendasi HIJAU/KUNING/MERAH'], ['fitur_pasang_app', 'Tombol Pasang Aplikasi (PWA)', 'saklar', 'Tampil di menu & footer'],
+      ['fitur_upload_bukti', 'Unggah bukti transfer', 'saklar', 'Pembeli unggah bukti di checkout'], ['fitur_bukti_ai', 'Verifikasi bukti dengan AI', 'saklar', 'Rekomendasi HIJAU/KUNING/MERAH'], ['fitur_pasang_app', 'Tombol Pasang Aplikasi (PWA)', 'saklar', 'Tampil di menu & footer'], ['fitur_portofolio', 'Bagian Portofolio aplikasi', 'saklar', 'Daftar aplikasi & landing page Anda di etalase'],
       ['fitur_followup', 'Auto follow-up H+1 & H+3', 'saklar', 'Pengingat ke leads yang belum bayar'], ['notif_email_pembeli', 'Email ke pembeli', 'saklar', 'Konfirmasi & akses produk'], ['notif_wa_pembeli', 'WhatsApp ke pembeli', 'saklar', 'Butuh token WA Gateway'],
       ['notif_email_admin', 'Email ke admin', 'saklar', 'Setiap leads/bukti baru'], ['notif_wa_admin', 'WhatsApp ke admin', 'saklar', 'Setiap leads/bukti baru']],
     template: [['tpl_wa_konfirmasi', 'WA — konfirmasi pesanan', 'textarea'], ['tpl_email_konfirmasi', 'Email — konfirmasi pesanan', 'textarea'], ['tpl_wa_akses', 'WA — kirim akses produk', 'textarea'], ['tpl_email_akses', 'Email — kirim akses produk', 'textarea'],

@@ -1,4 +1,4 @@
-/* Etalase Digital — Gaya Dashboard Admin & Superadmin v1.2 (MANDIRI) */
+/* Etalase Digital — Gaya Dashboard Admin & Superadmin v1.3 (MANDIRI) */
 body.adm { background: var(--putih); }
 .studio { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--cta); }
 
@@ -106,6 +106,8 @@ table.tabel { width: 100%; border-collapse: collapse; font-size: 14px; }
 .paginasi .tombol { display: flex; gap: 6px; }
 .thumb { width: 54px; height: 42px; border-radius: 8px; object-fit: cover; background: var(--krem); border: 1px solid var(--garis); display: grid; place-items: center; overflow: hidden; flex-shrink: 0; }
 .thumb .ms { color: var(--muted); }
+.thumb img { object-fit: contain !important; background: var(--krem-2); }
+.pratinjau { object-fit: contain; max-width: 100%; }
 .sel-gambar { display: flex; gap: 10px; align-items: center; min-width: 0; }
 
 /* ===== Badge status ===== */

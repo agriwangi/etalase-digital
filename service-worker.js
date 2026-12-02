@@ -1,8 +1,8 @@
-/* Etalase Digital — Service Worker v1.0 (MANDIRI)
+/* Etalase Digital — Service Worker v1.3 (MANDIRI)
    Aset statis: cache-first. Halaman HTML: network-first (fallback cache saat offline).
    Permintaan ke Apps Script (API) TIDAK pernah di-cache. */
-const VERSI = 'etalase-v1.0';
-const ASET = ['/', '/index.html', '/css/style.css?v=1.0', '/js/config.js?v=1.0', '/js/api.js?v=1.0', '/js/app.js?v=1.0',
+const VERSI = 'etalase-v1.3';
+const ASET = ['/', '/index.html', '/css/style.css?v=1.3', '/js/config.js?v=1.3', '/js/api.js?v=1.3', '/js/app.js?v=1.3',
   '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/favicon.png'];
 
 self.addEventListener('install', (e) => {
