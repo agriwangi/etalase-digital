@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<!-- Etalase Digital — Dashboard Admin & Superadmin v1.0 (MANDIRI / Cloudflare Pages) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Admin — Etalase Digital</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3A2A1A">
+<link rel="icon" href="/icons/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block">
+<link rel="stylesheet" href="/css/style.css?v=1.0">
+<link rel="stylesheet" href="/css/admin.css?v=1.0">
+</head>
+<body class="adm">
+
+<!-- ===== LOGIN ===== -->
+<section class="login-layar" id="layar-login" hidden>
+  <div class="login-kartu">
+    <div class="logo"><span class="logo-ikon"><span class="ms">auto_stories</span></span><span><span class="logo-teks" id="login-brand">Etalase Digital</span><small class="studio">STUDIO ADMIN</small></span></div>
+    <h1>Masuk ke Dashboard</h1>
+    <p class="bantuan">Khusus Admin & Superadmin yang terdaftar.</p>
+    <div id="google-wrap" hidden>
+      <div id="google-btn"></div>
+      <div class="pemisah"><span>atau dengan kata sandi</span></div>
+    </div>
+    <form id="form-login" class="form-grid" novalidate>
+      <div class="field"><label for="lg-email">Email</label><input id="lg-email" type="email" autocomplete="username" inputmode="email" required></div>
+      <div class="field"><label for="lg-pw">Kata sandi</label>
+        <div class="input-ikon"><input id="lg-pw" type="password" autocomplete="current-password" required><button type="button" class="ikon-btn" data-aksi="lihat-sandi" aria-label="Tampilkan kata sandi"><span class="ms">visibility</span></button></div>
+      </div>
+      <span class="pesan-salah" id="login-err" role="alert"></span>
+      <button type="submit" class="btn btn-utama btn-besar btn-penuh" id="btn-login"><span class="ms">login</span> Masuk</button>
+    </form>
+    <a class="bantuan kembali" href="/"><span class="ms">arrow_back</span> Kembali ke etalase</a>
+  </div>
+</section>
+
+<!-- ===== APLIKASI ===== -->
+<div class="adm-app" id="adm-app" hidden>
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi dashboard">
+    <div class="sb-logo"><span class="logo-ikon"><span class="ms">edit_note</span></span><span><b id="sb-brand">EtalaseDigital</b><small>STUDIO ADMIN</small></span></div>
+    <nav id="sb-nav">
+      <p class="sb-grup">Utama & Konten</p>
+      <a href="#leads" data-menu="leads"><span class="ms">receipt_long</span>Kelola Leads & Verifikasi AI<span class="sb-badge" id="badge-verif" hidden></span></a>
+      <a href="#statistik" data-menu="statistik"><span class="ms">monitoring</span>Statistik</a>
+      <a href="#konten" data-menu="konten"><span class="ms">web</span>Kelola Konten</a>
+      <a href="#kupon" data-menu="kupon"><span class="ms">sell</span>Kupon & Afiliasi</a>
+      <a href="#artikel" data-menu="artikel"><span class="ms">article</span>Artikel & SEO</a>
+      <div id="sb-super">
+        <p class="sb-grup">Superadmin <span class="ms">shield_person</span></p>
+        <a href="#pengaturan" data-menu="pengaturan"><span class="ms">tune</span>Brand & Sistem</a>
+        <a href="#pengguna" data-menu="pengguna"><span class="ms">group</span>Pengguna & Log</a>
+      </div>
+    </nav>
+    <div class="sb-kaki"><div><b>Studio <span id="sb-versi">v1.0</span></b><small>Production Ready</small></div><span class="titik-hijau"></span></div>
+  </aside>
+  <div class="sb-latar" id="sb-latar" data-aksi="tutup-sidebar"></div>
+
+  <div class="adm-utama">
+    <header class="topbar">
+      <button type="button" class="ikon-btn tombol-sb" data-aksi="buka-sidebar" aria-label="Buka menu"><span class="ms">menu</span></button>
+      <form class="tb-cari" id="tb-cari" role="search"><span class="ms">search</span><input id="tb-q" placeholder="Cari leads: nama, email, WA, ID…" aria-label="Cari leads"></form>
+      <div class="tb-kanan">
+        <a class="ikon-btn tb-lonceng" href="#leads/verifikasi" aria-label="Pesanan menunggu verifikasi"><span class="ms">notifications</span><span class="titik-merah" id="tb-titik" hidden></span></a>
+        <a class="ikon-btn" href="/" target="_blank" rel="noopener" aria-label="Lihat etalase"><span class="ms">storefront</span></a>
+        <div class="tb-user">
+          <button type="button" class="tb-user-btn" data-aksi="menu-user" aria-haspopup="true" aria-expanded="false" id="btn-user"><span class="tb-nama"><b id="tb-nama">—</b><small id="tb-role">—</small></span><span class="avatar" id="tb-avatar">?</span></button>
+          <div class="tb-menu" id="tb-menu" hidden>
+            <button type="button" data-aksi="ubah-sandi"><span class="ms">key</span> Ubah Kata Sandi</button>
+            <button type="button" data-aksi="logout"><span class="ms">logout</span> Keluar</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="adm-konten" id="view" tabindex="-1" aria-live="polite"></main>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-judul" hidden>
+  <div class="modal-latar" data-aksi="tutup-modal"></div>
+  <div class="modal-kotak" id="modal-kotak">
+    <button type="button" class="ikon-btn modal-tutup" data-aksi="tutup-modal" aria-label="Tutup"><span class="ms">close</span></button>
+    <div id="modal-isi"></div>
+  </div>
+</div>
+
+<noscript><div class="noscript">Dashboard membutuhkan JavaScript.</div></noscript>
+<script src="/js/config.js?v=1.0"></script>
+<script src="/js/api.js?v=1.0"></script>
+<script src="/js/xlsx-mini.js?v=1.0"></script>
+<script src="/js/admin.js?v=1.0"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "Etalase Digital — Produk Digital & Kelas",
+  "short_name": "Etalase",
+  "description": "Etalase produk digital, template, e-book, dan kelas online.",
+  "id": "/",
+  "start_url": "/?sumber=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFAF0",
+  "theme_color": "#F5C542",
+  "lang": "id",
+  "categories": ["education", "shopping"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

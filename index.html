@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<!-- Etalase Digital — Landing Page v1.0 (MANDIRI / Cloudflare Pages) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Etalase Digital — Produk Digital & Kelas Online</title>
+<meta name="description" content="Etalase produk digital, template, e-book, dan kelas online yang praktis dan siap dipakai. Akses instan setelah pembayaran terverifikasi.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://etalase-anda.pages.dev/">
+<meta name="theme-color" content="#F5C542">
+<!-- Open Graph & Twitter Card (ganti domain & teks sesuai brand Anda — dibaca WhatsApp/medsos tanpa JavaScript) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Etalase Digital">
+<meta property="og:title" content="Etalase Digital — Produk Digital & Kelas Online">
+<meta property="og:description" content="Template, e-book, dan kelas praktis untuk kreator mandiri. Ada produk gratis juga!">
+<meta property="og:url" content="https://etalase-anda.pages.dev/">
+<meta property="og:image" content="https://etalase-anda.pages.dev/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Etalase Digital — Produk Digital & Kelas Online">
+<meta name="twitter:description" content="Template, e-book, dan kelas praktis untuk kreator mandiri.">
+<meta name="twitter:image" content="https://etalase-anda.pages.dev/icons/og-image.png">
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icons/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Etalase">
+<!-- Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block">
+<link rel="stylesheet" href="/css/style.css?v=1.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Etalase Digital","url":"https://etalase-anda.pages.dev/","inLanguage":"id-ID"}</script>
+</head>
+<body>
+<a class="skip" href="#konten-utama">Langsung ke konten</a>
+
+<!-- Banner browser bawaan aplikasi (WA/IG/FB/TikTok) -->
+<div id="banner-inapp" class="banner-inapp" hidden>
+  <span class="ms" aria-hidden="true">open_in_browser</span>
+  <span>Untuk pengalaman terbaik & pasang aplikasi, buka halaman ini di <b>Chrome/Safari</b>.</span>
+  <button type="button" class="btn-mini" data-aksi="salin-link">Salin Link</button>
+  <button type="button" class="ikon-btn" data-aksi="tutup-inapp" aria-label="Tutup"><span class="ms">close</span></button>
+</div>
+
+<header class="navbar" id="navbar">
+  <div class="wrap nav-isi">
+    <a href="#atas" class="logo" aria-label="Beranda">
+      <span class="logo-ikon" id="logo-ikon"><span class="ms">auto_stories</span></span>
+      <span class="logo-teks" id="brand-nama">Etalase Digital</span>
+    </a>
+    <nav class="nav-menu" id="nav-menu" aria-label="Menu utama">
+      <a href="#produk">Produk</a>
+      <a href="#kelas">Kelas</a>
+      <a href="#hasil">Hasil Member</a>
+      <a href="#artikel">Artikel</a>
+      <a href="#faq">FAQ</a>
+      <button type="button" class="nav-pasang" data-aksi="pasang-app" hidden><span class="ms">install_mobile</span> Pasang Aplikasi</button>
+    </nav>
+    <div class="nav-aksi">
+      <button type="button" class="ikon-btn" data-aksi="cari" aria-label="Cari produk"><span class="ms">search</span></button>
+      <a class="btn btn-utama btn-kecil" id="nav-kontak" href="#faq" rel="noopener"><span class="ms">chat</span><span class="sembunyi-hp">Hubungi Kami</span></a>
+      <button type="button" class="ikon-btn tampil-hp" id="btn-menu" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-menu"><span class="ms">menu</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="konten-utama">
+  <!-- 1. HERO SLIDESHOW -->
+  <section class="hero" id="atas" aria-roledescription="carousel" aria-label="Sorotan">
+    <div class="wrap hero-isi">
+      <div class="hero-slides" id="hero-slides">
+        <div class="hero-slide aktif">
+          <div class="hero-teks">
+            <div class="sk sk-pill"></div>
+            <div class="sk sk-judul"></div><div class="sk sk-judul pendek"></div>
+            <div class="sk sk-baris"></div><div class="sk sk-baris pendek"></div>
+            <div class="sk sk-tombol"></div>
+          </div>
+          <div class="hero-visual"><div class="sk sk-gambar"></div></div>
+        </div>
+      </div>
+      <div class="hero-kontrol" id="hero-kontrol" hidden>
+        <button type="button" class="hero-panah" data-aksi="hero-prev" aria-label="Slide sebelumnya"><span class="ms">chevron_left</span></button>
+        <div class="hero-dots" id="hero-dots" role="tablist"></div>
+        <button type="button" class="hero-panah" data-aksi="hero-next" aria-label="Slide berikutnya"><span class="ms">chevron_right</span></button>
+      </div>
+    </div>
+    <div class="sobek sobek-bawah" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2. PENGANTAR & NILAI UNGGULAN -->
+  <section class="sec sec-krem" id="pengantar">
+    <div class="wrap">
+      <p class="eyebrow">Kenapa belajar di sini</p>
+      <h2 class="sec-judul" id="pengantar-teks">Semua yang kamu butuhkan untuk belajar, berkarya, dan menghasilkan.</h2>
+      <div class="grid-nilai">
+        <article class="kartu-nilai"><span class="nilai-ikon"><span class="ms">menu_book</span></span><h3>Materi Aplikatif & Rapi</h3><p>Langkah demi langkah, langsung bisa dipraktikkan tanpa teori bertele-tele.</p></article>
+        <article class="kartu-nilai"><span class="nilai-ikon hijau"><span class="ms">forum</span></span><h3>Komunitas & Tanya Jawab</h3><p>Tidak belajar sendirian. Tanyakan kendala dan dapatkan jawaban.</p></article>
+        <article class="kartu-nilai"><span class="nilai-ikon"><span class="ms">update</span></span><h3>Akses Update Berkala</h3><p>Materi diperbarui mengikuti perkembangan, tanpa biaya tambahan.</p></article>
+      </div>
+      <div id="lead-magnet-slot"></div>
+    </div>
+  </section>
+
+  <!-- 3. ETALASE PRODUK -->
+  <section class="sec" id="produk">
+    <div class="wrap">
+      <div class="sec-kepala">
+        <div><p class="eyebrow">Etalase</p><h2 class="sec-judul">Etalase Produk Terpilih</h2></div>
+        <label class="cari-box" for="cari-produk">
+          <span class="ms" aria-hidden="true">search</span>
+          <input id="cari-produk" type="search" placeholder="Cari produk…" autocomplete="off" aria-label="Cari produk">
+        </label>
+      </div>
+      <div class="tab-kat" id="tab-kat" role="tablist" aria-label="Kategori produk"></div>
+      <div class="grid-produk" id="grid-produk" aria-live="polite">
+        <div class="kartu-produk sk-kartu"><div class="sk sk-gambar"></div><div class="sk sk-baris"></div><div class="sk sk-baris pendek"></div></div>
+        <div class="kartu-produk sk-kartu"><div class="sk sk-gambar"></div><div class="sk sk-baris"></div><div class="sk sk-baris pendek"></div></div>
+        <div class="kartu-produk sk-kartu"><div class="sk sk-gambar"></div><div class="sk sk-baris"></div><div class="sk sk-baris pendek"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. KELAS, KURIKULUM & VIDEO -->
+  <section class="sec sec-krem" id="kelas" hidden>
+    <div class="sobek sobek-atas" aria-hidden="true"></div>
+    <div class="wrap grid-kelas">
+      <div>
+        <p class="eyebrow">Kelas Unggulan</p>
+        <h2 class="sec-judul" id="kelas-nama"></h2>
+        <div class="kelas-meta" id="kelas-meta"></div>
+        <p class="kelas-desk" id="kelas-desk"></p>
+        <div class="akordeon" id="kurikulum"></div>
+      </div>
+      <div class="video-box" id="video-box"></div>
+    </div>
+  </section>
+
+  <!-- 5. HASIL KELAS & TESTIMONI -->
+  <section class="sec" id="hasil" hidden>
+    <div class="wrap">
+      <p class="eyebrow">Bukti nyata</p>
+      <h2 class="sec-judul">Karya & Cerita Sukses Member</h2>
+      <div class="grid-hasil" id="grid-hasil"></div>
+      <h3 class="sub-judul">Apa kata mereka</h3>
+      <div class="geser-wrap">
+        <div class="grid-testi" id="grid-testi"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ARTIKEL -->
+  <section class="sec sec-krem" id="artikel" hidden>
+    <div class="wrap">
+      <p class="eyebrow">Belajar gratis</p>
+      <h2 class="sec-judul">Artikel Edukasi Terbaru</h2>
+      <div class="grid-artikel" id="grid-artikel"></div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="sec" id="faq" hidden>
+    <div class="wrap wrap-sempit">
+      <p class="eyebrow tengah">FAQ</p>
+      <h2 class="sec-judul tengah">Pertanyaan yang Sering Diajukan</h2>
+      <div class="akordeon" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- 8. CTA AKHIR -->
+  <section class="cta-akhir">
+    <div class="sobek sobek-atas" aria-hidden="true"></div>
+    <div class="wrap cta-isi">
+      <h2 id="cta-teks">Mulai hari ini. Satu langkah kecil, hasilnya terasa besar.</h2>
+      <a href="#produk" class="btn btn-gelap btn-besar">Lihat Semua Produk <span class="ms">arrow_forward</span></a>
+    </div>
+  </section>
+
+  <!-- Status galat / backend belum siap -->
+  <div class="wrap" id="galat-muat" hidden>
+    <div class="kartu-galat" role="alert">
+      <span class="ms">cloud_off</span>
+      <div><b>Konten belum bisa dimuat.</b><p id="galat-teks">Periksa koneksi internet Anda.</p></div>
+      <button type="button" class="btn btn-utama" data-aksi="muat-ulang"><span class="ms">refresh</span> Coba Lagi</button>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap grid-footer">
+    <div>
+      <div class="logo logo-footer"><span class="logo-ikon"><span class="ms">auto_stories</span></span><span class="logo-teks" id="footer-brand">Etalase Digital</span></div>
+      <p id="footer-desk">Etalase produk digital & kelas online.</p>
+      <div class="sosmed" id="sosmed"></div>
+    </div>
+    <div>
+      <h3>Jelajahi</h3>
+      <a href="#produk">Produk</a><a href="#kelas">Kelas</a><a href="#artikel">Artikel</a><a href="#faq">FAQ</a>
+    </div>
+    <div>
+      <h3>Legalitas</h3>
+      <button type="button" class="link-btn" data-legal="legal_privasi">Kebijakan Privasi</button>
+      <button type="button" class="link-btn" data-legal="legal_syarat">Syarat & Ketentuan</button>
+      <button type="button" class="link-btn" data-legal="legal_garansi">Kebijakan Garansi</button>
+    </div>
+    <div>
+      <h3>Kontak</h3>
+      <div id="footer-kontak"><p>Kontak admin akan tampil di sini.</p></div>
+      <button type="button" class="btn btn-garis btn-kecil" data-aksi="pasang-app" hidden><span class="ms">install_mobile</span> Pasang Aplikasi</button>
+    </div>
+  </div>
+  <div class="wrap footer-bawah"><span>© <span id="tahun"></span> <span id="footer-brand2">Etalase Digital</span>. Semua hak dilindungi.</span></div>
+</footer>
+
+<!-- KOMPONEN MENGAMBANG -->
+<div class="sosial-proof" id="sosial-proof" role="status" aria-live="polite" hidden></div>
+<div class="fab-wrap">
+  <button type="button" class="fab fab-chat" id="fab-chat" aria-label="Buka Asisten AI" hidden><span class="ms">smart_toy</span></button>
+  <a class="fab fab-wa" id="fab-wa" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp admin" hidden><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3.2 29l7.3-1.9c1.8 1 3.8 1.5 5.9 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.2 9.8 10 5.1 16 5.1s10.8 4.7 10.8 10.5S22 26.2 16 26.2Zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.4 3.4.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg></a>
+</div>
+<div class="sticky-cta" id="sticky-cta">
+  <a href="#produk" class="btn btn-utama btn-penuh"><span class="ms">storefront</span> Lihat Etalase</a>
+  <button type="button" class="btn btn-krem" data-aksi="cari"><span class="ms">search</span></button>
+</div>
+
+<!-- PANEL CHAT AI -->
+<section class="chat-panel" id="chat-panel" aria-label="Asisten AI" hidden>
+  <header class="chat-kepala">
+    <span class="chat-avatar"><span class="ms">smart_toy</span></span>
+    <div><b>Asisten AI</b><small>Siap menjawab 24 jam</small></div>
+    <button type="button" class="ikon-btn" data-aksi="tutup-chat" aria-label="Tutup chat"><span class="ms">close</span></button>
+  </header>
+  <div class="chat-isi" id="chat-isi" aria-live="polite"></div>
+  <form class="chat-form" id="chat-form" autocomplete="off">
+    <input id="chat-input" maxlength="500" placeholder="Tanyakan tentang produk/kelas…" aria-label="Pesan">
+    <button type="submit" class="ikon-btn btn-kirim" aria-label="Kirim"><span class="ms">send</span></button>
+  </form>
+</section>
+
+<!-- MODAL GENERIK -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-judul" hidden>
+  <div class="modal-latar" data-aksi="tutup-modal"></div>
+  <div class="modal-kotak" id="modal-kotak">
+    <button type="button" class="ikon-btn modal-tutup" data-aksi="tutup-modal" aria-label="Tutup"><span class="ms">close</span></button>
+    <div id="modal-isi"></div>
+  </div>
+</div>
+
+<noscript><div class="noscript">Aktifkan JavaScript untuk melihat produk dan melakukan pemesanan.</div></noscript>
+<script src="/js/config.js?v=1.0"></script>
+<script src="/js/api.js?v=1.0"></script>
+<script src="/js/app.js?v=1.0"></script>
+</body>
+</html>

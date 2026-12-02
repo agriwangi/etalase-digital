@@ -1,0 +1,7 @@
+# Etalase Digital v1.0 — ganti domain di baris Sitemap
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin.html
+
+Sitemap: https://etalase-anda.pages.dev/sitemap.xml
