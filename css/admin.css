@@ -1,4 +1,4 @@
-/* Etalase Digital — Gaya Dashboard Admin & Superadmin v1.0 (MANDIRI) */
+/* Etalase Digital — Gaya Dashboard Admin & Superadmin v1.2 (MANDIRI) */
 body.adm { background: var(--putih); }
 .studio { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--cta); }
 
@@ -136,6 +136,8 @@ table.tabel { width: 100%; border-collapse: collapse; font-size: 14px; }
 .pratinjau { max-height: 140px; border-radius: 12px; border: 1px solid var(--garis); background: var(--krem); }
 .ai-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; border: 1.5px dashed var(--cta); background: #FFF7EA; color: var(--cta); border-radius: 99px; padding: 6px 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
 .ai-btn:hover { background: #FDEBD0; }
+.ai-baris { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ai-urung { font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
 .bilah-simpan { position: sticky; bottom: 0; background: linear-gradient(transparent, var(--putih) 30%); padding-top: 16px; margin-top: 4px; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 .simulasi { background: var(--krem); border-radius: var(--r-l); padding: 14px 16px; border: 1.5px solid var(--garis); }
 .simulasi .harga-akhir { font-family: var(--f-judul); font-size: 26px; color: var(--cta); }

@@ -364,7 +364,7 @@
   var STATUS_OPT = [['aktif', 'Aktif (tampil)'], ['draft', 'Draft (sembunyi)']];
   var DEF = {
     hero: { label: 'Hero Slide', ikon: 'view_carousel', folder: 'hero', judul: 'judul', sub: 'subjudul', fields: [
-      { k: 'judul', l: 'Judul besar', t: 'text', w: 1 }, { k: 'subjudul', l: 'Subjudul', t: 'textarea' }, { k: 'gambar_url', l: 'Gambar (kanan hero)', t: 'image' },
+      { k: 'judul', l: 'Judul besar', t: 'text', w: 1 }, { k: 'subjudul', l: 'Subjudul', t: 'textarea', ai: 'hero_sub' }, { k: 'gambar_url', l: 'Gambar (kanan hero)', t: 'image' },
       { k: 'cta_teks', l: 'Teks tombol', t: 'text', ph: 'Lihat Produk' }, { k: 'cta_link', l: 'Tautan tombol', t: 'text', ph: '#produk atau https://…', b: 'Gunakan #produk, #kelas, #faq, atau tautan https://' },
       { k: 'urutan', l: 'Urutan', t: 'number' }, { k: 'status', l: 'Status', t: 'select', o: STATUS_OPT }] },
     produk: { label: 'Produk', ikon: 'inventory_2', folder: 'produk', judul: 'nama', sub: 'kategori', fields: [
@@ -378,21 +378,21 @@
       { k: 'link_beli', l: 'Link pembayaran eksternal (opsional)', t: 'url', ph: 'https://…' },
       { k: 'urutan', l: 'Urutan', t: 'number' }, { k: 'status', l: 'Status', t: 'select', o: STATUS_OPT }] },
     hasilkelas: { label: 'Hasil Kelas', ikon: 'workspace_premium', folder: 'hasil', judul: 'judul', sub: 'nama_member', fields: [
-      { k: 'judul', l: 'Judul karya', t: 'text', w: 1 }, { k: 'nama_member', l: 'Nama member', t: 'text' }, { k: 'ringkasan', l: 'Ringkasan', t: 'textarea' },
+      { k: 'judul', l: 'Judul karya', t: 'text', w: 1 }, { k: 'nama_member', l: 'Nama member', t: 'text' }, { k: 'ringkasan', l: 'Ringkasan', t: 'textarea', ai: 'hasil_ringkasan', b: 'Tulis catatan singkat (opsional) lalu klik AI — AI tidak menambah angka/hasil yang tidak Anda tulis.' },
       { k: 'gambar_url', l: 'Gambar karya', t: 'image' }, { k: 'tanggal', l: 'Tanggal', t: 'date' }, { k: 'status', l: 'Status', t: 'select', o: STATUS_OPT }] },
     testimoni: { label: 'Testimoni', ikon: 'reviews', folder: 'avatar', judul: 'nama', sub: 'isi', gambar: 'avatar_url', fields: [
-      { k: 'nama', l: 'Nama', t: 'text', w: 1 }, { k: 'peran', l: 'Peran / profesi', t: 'text' }, { k: 'isi', l: 'Isi testimoni', t: 'textarea', w: 1 },
+      { k: 'nama', l: 'Nama', t: 'text', w: 1 }, { k: 'peran', l: 'Peran / profesi', t: 'text' }, { k: 'isi', l: 'Isi testimoni', t: 'textarea', w: 1, ai: 'testimoni', aiLabel: 'Rapikan dengan AI', b: 'Tempel kata-kata asli pelanggan (mis. dari chat WA), lalu klik AI untuk merapikan bahasanya. AI tidak mengarang testimoni.' },
       { k: 'rating', l: 'Rating', t: 'select', o: [['5', '★★★★★ (5)'], ['4', '★★★★ (4)'], ['3', '★★★ (3)'], ['2', '★★ (2)'], ['1', '★ (1)']] },
       { k: 'avatar_url', l: 'Foto (opsional)', t: 'image' }, { k: 'status', l: 'Status', t: 'select', o: STATUS_OPT }] },
     kelas: { label: 'Kelas & Video', ikon: 'school', judul: 'nama', sub: 'durasi', gambar: '-', fields: [
       { k: 'nama', l: 'Nama kelas', t: 'text', w: 1 }, { k: 'durasi', l: 'Durasi', t: 'text', ph: '4 modul • ±6 jam' }, { k: 'level', l: 'Level', t: 'text', ph: 'Pemula' },
-      { k: 'deskripsi', l: 'Deskripsi', t: 'textarea' }, { k: 'video_youtube_url', l: 'URL video YouTube', t: 'url', ph: 'https://www.youtube.com/watch?v=…' },
+      { k: 'deskripsi', l: 'Deskripsi', t: 'textarea', ai: 'kelas_desk' }, { k: 'video_youtube_url', l: 'URL video YouTube', t: 'url', ph: 'https://www.youtube.com/watch?v=…' },
       { k: 'video_autoplay', l: 'Putar otomatis (tanpa suara) saat terlihat', t: 'check' }, { k: 'video_muted', l: 'Mulai tanpa suara', t: 'check' }] },
     kurikulum: { label: 'Kurikulum', ikon: 'view_list', judul: 'judul', sub: 'topik', gambar: '-', fields: [
       { k: 'kelas_id', l: 'Kelas', t: 'kelas' }, { k: 'modul_ke', l: 'Modul ke-', t: 'number' }, { k: 'judul', l: 'Judul modul', t: 'text', w: 1 },
-      { k: 'topik', l: 'Topik / isi singkat', t: 'textarea' }, { k: 'urutan', l: 'Urutan', t: 'number' }] },
+      { k: 'topik', l: 'Topik / isi singkat', t: 'textarea', ai: 'topik_modul' }, { k: 'urutan', l: 'Urutan', t: 'number' }] },
     faq: { label: 'FAQ', ikon: 'quiz', judul: 'pertanyaan', sub: 'jawaban', gambar: '-', fields: [
-      { k: 'pertanyaan', l: 'Pertanyaan', t: 'text', w: 1 }, { k: 'jawaban', l: 'Jawaban', t: 'textarea', w: 1 }, { k: 'urutan', l: 'Urutan', t: 'number' }, { k: 'status', l: 'Status', t: 'select', o: STATUS_OPT }] },
+      { k: 'pertanyaan', l: 'Pertanyaan', t: 'text', w: 1, ai: 'faq_tanya', aiLabel: 'Usulkan Pertanyaan dengan AI' }, { k: 'jawaban', l: 'Jawaban', t: 'textarea', w: 1, ai: 'faq_jawab', b: 'Jawaban disusun dari data produk, kelas & cara bayar Anda. Periksa kembali sebelum menyimpan.' }, { k: 'urutan', l: 'Urutan', t: 'number' }, { k: 'status', l: 'Status', t: 'select', o: STATUS_OPT }] },
     artikel: { label: 'Artikel', ikon: 'article', folder: 'artikel', judul: 'judul', sub: 'ringkasan', fields: [
       { k: 'judul', l: 'Judul artikel', t: 'text', w: 1 }, { k: 'slug', l: 'Slug URL', t: 'text', b: 'Kosongkan agar dibuat otomatis dari judul.' }, { k: 'kategori', l: 'Kategori', t: 'text', ph: 'Panduan / Tips' },
       { k: 'ringkasan', l: 'Ringkasan', t: 'textarea', ai: 'ringkasan' }, { k: 'meta_desc', l: 'Meta description (SEO, ideal 120–160 karakter)', t: 'textarea', hitung: 160 },
@@ -442,6 +442,13 @@
     $('kt-q').addEventListener('input', U.debounce(function (e) { K.q = e.target.value; var pos = e.target.selectionStart; renderKonten(); var i = $('kt-q'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (x) { /* abaikan */ } }, 250));
   }
 
+  // kolom yang wajib terisi sebelum AI menulis (pesan ramah, tanpa memanggil server)
+  var AI_SYARAT = {
+    produk: ['nama', 'Isi Nama produk dulu agar AI punya bahan.'], artikel: ['judul', 'Isi Judul artikel dulu.'], ringkasan: ['judul', 'Isi Judul artikel dulu.'],
+    hero_sub: ['judul', 'Isi Judul besar dulu agar AI punya bahan.'], hasil_ringkasan: ['judul', 'Isi Judul karya dulu.'],
+    testimoni: ['isi', 'Tempel dulu kata-kata asli pelanggan di kolom Isi testimoni — AI hanya merapikan bahasanya.'],
+    kelas_desk: ['nama', 'Isi Nama kelas dulu.'], topik_modul: ['judul', 'Isi Judul modul dulu.'], faq_tanya: [], faq_jawab: ['pertanyaan', 'Isi Pertanyaan dulu (atau klik "Usulkan Pertanyaan dengan AI").']
+  };
   var kelasCache = null;
   async function formKonten(id) {
     var def = DEF[K.sheet], r = id ? K.items.filter(function (x) { return x.id === id; })[0] : {};
@@ -454,6 +461,7 @@
     var h = def.fields.map(function (f) { return medan(f, r[f.k], r); }).join('');
     bukaModal('<h2 id="modal-judul">' + (id ? 'Edit ' : 'Tambah ') + esc(def.label) + '</h2><form id="form-konten" class="form-modal" novalidate><div class="form-grid">' + h + '</div>' +
       '<div class="bilah-simpan"><button type="button" class="btn btn-krem" data-aksi="tutup-modal">Batal</button><button type="submit" class="btn btn-utama"><span class="ms">save</span> Simpan</button></div></form>', { lebar: true });
+    $('form-konten').dataset.id = id || '';
     pasangMedan($('form-konten'), def.folder);
     $('form-konten').addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -473,14 +481,15 @@
   function medan(f, v, r) {
     var id = 'm-' + f.k, lbl = '<label for="' + id + '">' + esc(f.l) + (f.w ? ' <span class="wajib">*</span>' : '') + '</label>', bt = f.b ? '<span class="bantuan">' + esc(f.b) + '</span>' : '';
     v = v === undefined || v === null ? '' : v;
-    if (f.t === 'textarea') return '<div class="field">' + lbl + (f.ai ? '<button type="button" class="ai-btn" data-ai="' + f.ai + '" data-target="' + id + '"><span class="ms">auto_awesome</span> Bantu Tulis dengan AI</button>' : '') + '<textarea id="' + id + '" data-k="' + f.k + '"' + (f.besar ? ' style="min-height:280px"' : '') + (f.hitung ? ' maxlength="' + (f.hitung + 40) + '"' : '') + '>' + esc(v) + '</textarea>' + (f.hitung ? '<span class="bantuan" data-hitung="' + id + '">' + String(v).length + ' karakter</span>' : '') + bt + '</div>';
+    var aiBtn = f.ai ? '<div class="ai-baris"><button type="button" class="ai-btn" data-ai="' + f.ai + '" data-target="' + id + '"><span class="ms">auto_awesome</span> ' + esc(f.aiLabel || 'Bantu Tulis dengan AI') + '</button><button type="button" class="link-btn ai-urung" data-urung="' + id + '" hidden><span class="ms">undo</span> Kembalikan teks sebelumnya</button></div>' : '';
+    if (f.t === 'textarea') return '<div class="field">' + lbl + aiBtn + '<textarea id="' + id + '" data-k="' + f.k + '"' + (f.besar ? ' style="min-height:280px"' : '') + (f.hitung ? ' maxlength="' + (f.hitung + 40) + '"' : '') + '>' + esc(v) + '</textarea>' + (f.hitung ? '<span class="bantuan" data-hitung="' + id + '">' + String(v).length + ' karakter</span>' : '') + bt + '</div>';
     if (f.t === 'select') return '<div class="field">' + lbl + '<select id="' + id + '" data-k="' + f.k + '">' + f.o.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(v) === String(o[0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>' + bt + '</div>';
     if (f.t === 'kelas') return '<div class="field">' + lbl + '<select id="' + id + '" data-k="' + f.k + '">' + (kelasCache || []).map(function (k) { return '<option value="' + esc(k.id) + '"' + (String(v) === String(k.id) ? ' selected' : '') + '>' + esc(k.nama) + '</option>'; }).join('') + '</select>' + ((kelasCache || []).length ? '' : '<span class="pesan-salah">Buat Kelas terlebih dahulu.</span>') + '</div>';
     if (f.t === 'check') return '<label class="cek"><input type="checkbox" id="' + id + '" data-k="' + f.k + '"' + (v === true || v === 'true' ? ' checked' : '') + '> ' + esc(f.l) + '</label>';
     if (f.t === 'image') { var g = U.safeUrl(v); return '<div class="field">' + lbl + '<div class="unggah-gambar"><input type="url" id="' + id + '" data-k="' + f.k + '" value="' + esc(v) + '" placeholder="https://… atau unggah"><label class="btn btn-krem btn-kecil" style="cursor:pointer"><span class="ms">upload</span> Unggah<input type="file" accept="image/jpeg,image/png,image/webp" data-unggah="' + id + '" hidden></label></div><img class="pratinjau" id="pv-' + id + '" alt="Pratinjau"' + (g ? ' src="' + esc(g) + '"' : ' hidden') + '><span class="bantuan">JPG/PNG/WebP, dikompres otomatis (maks 2 MB).</span></div>'; }
     var typ = f.t === 'number' ? 'number' : (f.t === 'date' ? 'date' : (f.t === 'url' ? 'url' : 'text'));
     if (f.t === 'date') v = String(v).slice(0, 10);
-    return '<div class="field">' + lbl + '<input type="' + typ + '" id="' + id + '" data-k="' + f.k + '" value="' + esc(v) + '"' + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : '') + (typ === 'number' ? ' inputmode="numeric" min="0" step="1"' : '') + '>' + bt + '</div>';
+    return '<div class="field">' + lbl + aiBtn + '<input type="' + typ + '" id="' + id + '" data-k="' + f.k + '" value="' + esc(v) + '"' + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : '') + (typ === 'number' ? ' inputmode="numeric" min="0" step="1"' : '') + '>' + bt + '</div>';
   }
   function ambilMedan(form, fields) {
     var d = {};
@@ -514,22 +523,31 @@
     form.querySelectorAll('[data-hitung]').forEach(function (s) { var ta = $(s.getAttribute('data-hitung')); ta.addEventListener('input', function () { s.textContent = ta.value.length + ' karakter' + (ta.value.length > 160 ? ' (terlalu panjang)' : ''); }); });
     form.querySelectorAll('[data-ai]').forEach(function (b) {
       b.addEventListener('click', async function () {
-        var t = $(b.getAttribute('data-target'));
-        var jd = (form.querySelector('[data-k="nama"]') || form.querySelector('[data-k="judul"]') || {}).value || '';
-        var kk = (form.querySelector('[data-k="kategori"]') || {}).value || '';
-        if (!jd.trim()) { toast('Isi nama/judul dulu agar AI punya bahan.', 'peringatan'); return; }
-        if (t.value.trim() && !(await konfirmasiInline(b))) return;
+        var jenis = b.getAttribute('data-ai'), t = $(b.getAttribute('data-target')), sy = AI_SYARAT[jenis] || [];
+        var konteks = { id: form.dataset.id || '' };
+        form.querySelectorAll('[data-k]').forEach(function (el) { if (el.type !== 'checkbox' && el.type !== 'file' && el.type !== 'url') konteks[el.getAttribute('data-k')] = el.value; });
+        if (sy[0] && !String(konteks[sy[0]] || '').trim()) { toast(sy[1], 'peringatan'); var f0 = form.querySelector('[data-k="' + sy[0] + '"]'); if (f0) f0.focus(); return; }
+        if (jenis !== 'testimoni' && t.value.trim() && !(await konfirmasiInline(b))) return;
+        var sebelum = t.value;
         busy(b, true, 'AI menulis…');
-        try { var r = await api('aiTulis', { jenis: b.getAttribute('data-ai'), judul: jd, kata_kunci: kk }, { timeout: 60000 }); t.value = r.teks; t.dispatchEvent(new Event('input')); toast('Draf AI siap — silakan sunting.', 'sukses'); }
-        catch (e) { toast(e.message, 'error'); }
+        try {
+          var r = await api('aiTulis', { jenis: jenis, konteks: konteks }, { timeout: 60000 });
+          t.value = r.teks; t.dispatchEvent(new Event('input'));
+          var u = form.querySelector('[data-urung="' + t.id + '"]');
+          if (u) { u.hidden = !sebelum.trim(); u.dataset.teks = sebelum; }
+          toast(jenis === 'testimoni' ? 'Bahasa testimoni dirapikan — cek kembali maknanya.' : 'Draf AI siap — silakan sunting.', 'sukses');
+        } catch (e) { toast(e.message, 'error'); }
         busy(b, false);
       });
+    });
+    form.querySelectorAll('[data-urung]').forEach(function (u) {
+      u.addEventListener('click', function () { var t = $(u.getAttribute('data-urung')); t.value = u.dataset.teks || ''; t.dispatchEvent(new Event('input')); u.hidden = true; toast('Teks sebelumnya dikembalikan.', 'info'); });
     });
   }
   function konfirmasiInline(b) {              // konfirmasi di dalam modal (tanpa menutup form)
     return new Promise(function (res) {
       if (b.dataset.yakin === '1') { b.dataset.yakin = ''; return res(true); }
-      b.dataset.yakin = '1'; var asli = b.innerHTML; b.innerHTML = '<span class="ms">warning</span> Ketuk lagi untuk menimpa teks';
+      b.dataset.yakin = '1'; var asli = b.innerHTML; b.innerHTML = '<span class="ms">warning</span> Ketuk lagi — AI menulis ulang dari teks ini';
       setTimeout(function () { if (b.dataset.yakin === '1') { b.dataset.yakin = ''; b.innerHTML = asli; } }, 4000);
       res(false);
     });
